@@ -1,0 +1,286 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "The first change of the optimal set in harmonic LCM avoidance",
+    "description": "Fix k ≥ 3 and consider the subsets of {1, ..., N} that contain no k distinct members with the same pairwise least common multiple. Erdős problem 856 asks how fast the largest sum of reciprocals of such a set grows with N. This project determines the optimal sets themselves, for every k, up to and including an explicit threshold T_k. For N < T_k the unique optimal set consists of the integers up to N whose number of distinct prime factors is not k - 1. The threshold T_k is the least N for which some integer x with exactly k - 2 distinct prime factors has the property that the primes p ≤ N/x not dividing x have reciprocal sum greater than 1. At N = T_k the unique optimal set arises by replacing one squarefree integer x by its multiples xp, where p runs through those primes, and the increase of the optimum is computed exactly. The threshold always exists, it is at most five times the product of any k - 2 distinct primes greater than 5, and it is the first N at which the initial description fails. It equals 35 for k = 3, where 7 is replaced by 14, 21 and 35 with a gain of 1/210, and it equals 385 for k = 4. For k = 10 it is smaller than 5·7·11·13·17·19·23·29·31, so the pattern of the first cases does not persist. The growth of the optimum for large N is not addressed. The optimal sets below the threshold were first described by Bitmatico, who published a proof by hand on 23 December 2026. As far as we know, the unique optimal set at the threshold for every k and the formal proof are new.",
+    "authors": [
+      "Guillerblues"
+    ],
+    "responsible_maintainers": [
+      "Guillerblues"
+    ],
+    "license": "Apache-2.0"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT",
+      "math.CO"
+    ],
+    "msc2020": [
+      "11B75",
+      "11N25",
+      "05D05"
+    ]
+  },
+  "sources": [
+    {
+      "title": "The first change of the optimal set in harmonic LCM avoidance",
+      "type": "original-proof",
+      "authors": [
+        "Guillerblues"
+      ],
+      "id": "https://github.com/Guillerblues/erdos-856-first-change",
+      "location": "paper/main.pdf, Theorems 1 and 2",
+      "relationship": "other",
+      "note": "Contains the proof that the Lean code follows. It was developed independently of the text by Bitmatico listed below, which appeared first and covers most of the same statements. New here as far as we know: part (c) of Theorem 1 for every k, without the assumption that only one integer is critical at the threshold. The special case k = 3, N ≤ 35 was published earlier by the same author with a different, purely finite proof (Left to Solve lemma listed below). No claim of priority is made."
+    },
+    {
+      "title": "First change of the optimal set for triples (Left to Solve lemma 2f3620ba53fcaa3dc876)",
+      "type": "web discussion",
+      "authors": [
+        "Guillerblues"
+      ],
+      "id": "https://wiki.lefttosolve.com/api/lemmas/2f3620ba53fcaa3dc876",
+      "relationship": "other",
+      "note": "Earlier publication by the same author of the case k = 3, N ≤ 35. The present development proves it again as a special case of the general theorem and reuses neither the proof nor the code."
+    },
+    {
+      "title": "Erdős Problem 856: the first change of the optimal set for every k ≥ 3",
+      "type": "paper",
+      "authors": [
+        "Bitmatico"
+      ],
+      "id": "https://doi.org/10.5281/zenodo.25561431",
+      "location": "Theorems 1 and 2",
+      "relationship": "other",
+      "note": "Published on 23 December 2026, with a proof by hand and no Lean proof. Defines the same threshold for every k, proves that the initial set is the unique optimum below it and not optimal at it, and proves the bound 5·7·11···p_{k+1}, strict for all k ≥ 10. Proves uniqueness at the threshold if only one integer is critical there. Found after the present proof was complete and not used in it."
+    },
+    {
+      "title": "Some extremal problems in combinatorial number theory",
+      "type": "paper",
+      "authors": [
+        "Paul Erdős"
+      ],
+      "id": "https://www.renyi.hu/~p_erdos/1970-21.pdf",
+      "location": "Mathematical Essays Dedicated to A. J. Macintyre (1970), p. 127",
+      "relationship": "background",
+      "note": "Origin of the question about the growth of the optimum, which is not addressed here."
+    },
+    {
+      "title": "Erdős Problem #856",
+      "type": "web discussion",
+      "contributors": [
+        {
+          "name": "Thomas F. Bloom",
+          "role": "editor of the collection"
+        },
+        {
+          "name": "Paul Erdős",
+          "role": "problem-proposer"
+        }
+      ],
+      "id": "https://www.erdosproblems.com/856",
+      "relationship": "background"
+    },
+    {
+      "title": "Harmonic LCM patterns and sunflower-free capacity",
+      "type": "paper",
+      "authors": [
+        "Quanyu Tang",
+        "Shengtong Zhang"
+      ],
+      "id": "https://arxiv.org/abs/2512.20055",
+      "relationship": "background",
+      "note": "Asymptotic bounds for the optimum."
+    },
+    {
+      "title": "The exponent of harmonic LCM avoidance",
+      "type": "paper",
+      "authors": [
+        "Yanping Luo",
+        "Ruiyi Yang",
+        "Keheng Zhu"
+      ],
+      "id": "https://arxiv.org/abs/2609.07268",
+      "relationship": "background",
+      "note": "Asymptotic exponent of the optimum."
+    },
+    {
+      "title": "A combinatorial approach to Erdős problem 856",
+      "type": "paper",
+      "authors": [
+        "Adam Henriksson"
+      ],
+      "id": "https://doi.org/10.5281/zenodo.25377434",
+      "location": "Version 2, 18 December 2026",
+      "relationship": "background",
+      "note": "Growth of the optimum. Also determines the optimum for k = 4 and N = 30, a case of before_threshold."
+    },
+    {
+      "title": "Optimal primitive sets with restricted primes",
+      "type": "paper",
+      "authors": [
+        "William D. Banks",
+        "Greg Martin"
+      ],
+      "id": "https://math.colgate.edu/~integers/n69/n69.pdf",
+      "location": "Theorem 6",
+      "relationship": "other",
+      "note": "The auxiliary bound for primitive sets (Lemma 7 of the paper, primitive_sum_le in Lean) also follows from this theorem by letting its exponent t tend to 1. The repository contains a short direct proof."
+    }
+  ],
+  "related_formalizations": [
+    {
+      "id": "https://wiki.lefttosolve.com/api/lemmas/2f3620ba53fcaa3dc876",
+      "relationship": "supersedes",
+      "note": "Lean 4.33.1 proof of the case k = 3, N ≤ 35 by the same author, through finite inequalities grouped by pairs of primes. The present proof covers all k ≥ 3 and shares no code with it apart from the two definitions copied from Formal Conjectures."
+    },
+    {
+      "id": "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/856.lean",
+      "relationship": "builds-on",
+      "note": "The definitions HasEqualLcmTuple and f are copied under Apache-2.0 into the namespace FirstChange856. No theorem or proposed answer is imported."
+    },
+    {
+      "id": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000054",
+      "relationship": "independent",
+      "note": "By other authors. Includes the upper bound of Erdős for the optimum as N tends to infinity. No overlap with the statements proved here."
+    },
+    {
+      "id": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000008",
+      "relationship": "independent",
+      "note": "By other authors. Includes the asymptotic bounds of Tang and Zhang. No overlap with the statements proved here."
+    }
+  ],
+  "status": {
+    "scope": "Unique optimal sets for every k ≥ 3 and every N up to and including the threshold T_k, with the exact gain at T_k. Existence and an upper bound for T_k, the values T_3 = 35 and T_4 = 385, and a strict upper bound for T_10. Not covered: the growth of the optimum for large N, optimal sets beyond the threshold, and the exact values of T_k for k ≥ 5, which the paper reports for k ≤ 10 from a separate computation.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "main_results": [
+      {
+        "declaration": "FirstChange856.before_threshold",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json"
+      },
+      {
+        "declaration": "FirstChange856.at_threshold",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json"
+      },
+      {
+        "declaration": "FirstChange856.first_change",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json"
+      }
+    ]
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "framework": "Codex",
+        "models": [
+          "GPT-6.3 Astra"
+        ],
+        "tool_setup": "Wrote the first proof on paper for general k and the first programs that search for the thresholds. Also wrote the earlier Lean proof for k = 3, which is not used here."
+      },
+      {
+        "method": "agent",
+        "framework": "Claude Code",
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "tool_setup": "Reviewed the first proof on paper, reorganized the argument, wrote the Lean proof for general k, adapted the verification script, and drafted the paper and the documentation."
+      }
+    ],
+    "notes": "Guillerblues directed the work, selected what to present and is responsible for it. AI agents produced the mathematics, the code and the text. The nine deliberate sorry placeholders occur only in Challenge.lean. The finite checks use decide +kernel, not native_decide. More details are in paper/process.md."
+  },
+  "review": {
+    "status": "self-assessed",
+    "notes": "The first proof on paper was reviewed by Claude Opus 5.6, a model that had also contributed ideas to the project. The present Lean proof, script and paper were checked by the agents that produced them, with Lean, an axiom report, a full printed comparison of the statements in Challenge and Solution, and a separate exact computation that does not use the Lean code. No human expert and no external reviewer has examined them."
+  },
+  "fidelity": {
+    "divergences": "The Lean statements and the theorems of the paper agree up to these conventions. N / x is the integer quotient, which does not change a sum over primes p ≤ N/x. The optimum f k N is a supremum of real numbers, while the reciprocal sums of primes are rational numbers cast to the reals. Unique optimality (IsUniqueMax) means that every other admissible subset of [1, N] has a strictly smaller sum. N = 0 is allowed and gives empty sets. The paper also contains remarks that are not formalized: the values of T_k for 5 ≤ k ≤ 9, the exact value of T_10, a comparison for large k, and the optimal sets for k = 3 and 36 ≤ N ≤ 45."
+  },
+  "alignment": {
+    "namespace": "FirstChange856",
+    "statements": [
+      {
+        "source": "Theorem 1(a), existence of T_k",
+        "lean": "FirstChange856.exists_threshold",
+        "module": "Solution",
+        "status": "proved"
+      },
+      {
+        "source": "Theorem 1(a), upper bound for T_k",
+        "lean": "FirstChange856.threshold_le",
+        "module": "Solution",
+        "status": "proved"
+      },
+      {
+        "source": "Theorem 1(b), unique optimal set for 0 ≤ N < T_k",
+        "lean": "FirstChange856.before_threshold",
+        "module": "Solution",
+        "status": "proved"
+      },
+      {
+        "source": "Theorem 1(c), unique optimal set and exact gain at T_k",
+        "lean": "FirstChange856.at_threshold",
+        "module": "Solution",
+        "status": "proved"
+      },
+      {
+        "source": "Remark after Theorem 1, T_k is the first change",
+        "lean": "FirstChange856.first_change",
+        "module": "Solution",
+        "status": "proved"
+      },
+      {
+        "source": "Theorem 2, T_3 = 35",
+        "lean": "FirstChange856.threshold_three",
+        "module": "Solution",
+        "status": "proved"
+      },
+      {
+        "source": "Theorem 2, T_4 = 385",
+        "lean": "FirstChange856.threshold_four",
+        "module": "Solution",
+        "status": "proved"
+      },
+      {
+        "source": "Theorem 2, optimal set and gain for k = 3 at 35",
+        "lean": "FirstChange856.triples_at_thirty_five",
+        "module": "Solution",
+        "status": "proved"
+      },
+      {
+        "source": "Theorem 2, strict upper bound for T_10",
+        "lean": "FirstChange856.threshold_ten_lt",
+        "module": "Solution",
+        "status": "proved"
+      }
+    ]
+  }
+}

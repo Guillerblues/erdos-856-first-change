@@ -1,0 +1,13 @@
+The first change of the optimal set in harmonic LCM avoidance
+Guillerblues
+
+The definitions HasEqualLcmTuple and f in Challenge.lean, Solution.lean and
+FirstChange/Tuples.lean are reproduced from
+FormalConjectures/ErdosProblems/856.lean, with new documentation and in the
+namespace FirstChange856, under the Apache License, Version 2.0.
+Copyright 2026 The Formal Conjectures Authors.
+https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/856.lean
+
+The case k = 3 was published earlier by Guillerblues, with a different proof, at
+https://wiki.lefttosolve.com/api/lemmas/2f3620ba53fcaa3dc876
+That code is not part of this repository.
