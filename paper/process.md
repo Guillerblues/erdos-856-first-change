@@ -35,7 +35,9 @@ argument excludes ties. Three things changed.
 are the nine placeholders in `Challenge.lean`. The axiom report lists only the three
 standard axioms. The nine statements in `Challenge.lean` and `Solution.lean`,
 and all the definitions they use, were printed with every implicit argument and are
-identical. The Python script recomputes the thresholds for $3\le k\le10$ with exact
+identical. On 25 December 2026 the mechanical verification used by the Palomar registry
+passed on GitHub Actions. It includes Comparator and two kernels other than Lean's own. The
+Python script recomputes the thresholds for $3\le k\le10$ with exact
 arithmetic and confirms the optimal sets from the definition for small $N$. Nobody
 outside the project has reviewed this version.
 

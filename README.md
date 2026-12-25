@@ -110,8 +110,6 @@ Conventions in the Lean statements:
   earlier work lists what we found. Such a search does not establish priority, and we do
   not claim it.
 * There has been no peer review and no review by a human expert.
-* We compared the statements of the two modules by printing them in full. We have not
-  run Comparator ourselves.
 
 ## How to check it
 
@@ -137,6 +135,13 @@ is not imported by the proof. `Solution.lean` and `FirstChange` contain no `sorr
 Lean kernel evaluates them. `native_decide` is not used.
 [comparator.json](comparator.json) lists the nine theorems for
 [Comparator](https://github.com/leanprover/comparator).
+
+Comparator needs Linux. The workflow
+[palomar-preflight.yml](.github/workflows/palomar-preflight.yml) runs it on GitHub as part
+of the mechanical verification of the [Palomar registry](https://palomar-registry.org). The
+workflow builds the project on a clean machine, compares the two modules, and checks the
+proof again with two other kernels, con-ron and NanoDa. The results are under
+[Actions](https://github.com/Guillerblues/erdos-856-first-change/actions).
 
 The script does not use the Lean code. It recomputes the table above by running
 through every candidate $x$ with exact arithmetic. For $k=3$ and $N\le45$, and for

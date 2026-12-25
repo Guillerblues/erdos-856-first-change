@@ -219,7 +219,7 @@
   },
   "review": {
     "status": "self-assessed",
-    "notes": "The first proof on paper was reviewed by Claude Opus 5.6, a model that had also contributed ideas to the project. The present Lean proof, script and paper were checked by the agents that produced them, with Lean, an axiom report, a full printed comparison of the statements in Challenge and Solution, and a separate exact computation that does not use the Lean code. No human expert and no external reviewer has examined them."
+    "notes": "The first proof on paper was reviewed by Claude Opus 5.6, a model that had also contributed ideas to the project. The present Lean proof, script and paper were checked by the agents that produced them, with Lean, an axiom report, a full printed comparison of the statements in Challenge and Solution, and a separate exact computation that does not use the Lean code. The mechanical verification used by the Palomar registry, which includes Comparator and two further kernels, passed on GitHub Actions on 25 December 2026. No human expert and no external reviewer has examined them."
   },
   "fidelity": {
     "divergences": "The Lean statements and the theorems of the paper agree up to these conventions. N / x is the integer quotient, which does not change a sum over primes p ≤ N/x. The optimum f k N is a supremum of real numbers, while the reciprocal sums of primes are rational numbers cast to the reals. Unique optimality (IsUniqueMax) means that every other admissible subset of [1, N] has a strictly smaller sum. N = 0 is allowed and gives empty sets. The paper also contains remarks that are not formalized: the values of T_k for 5 ≤ k ≤ 9, the exact value of T_10, a comparison for large k, and the optimal sets for k = 3 and 36 ≤ N ≤ 45."
