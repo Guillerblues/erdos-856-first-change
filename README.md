@@ -61,7 +61,8 @@ script.
   $k$ and published it on 23 December 2026, with a proof by hand. That text defines the same
   threshold, proves the first statement above, and shows that
   $T_k\le5\cdot7\cdot11\cdots p_{k+1}$, with strict inequality for all $k\ge10$. At the
-  threshold it proves uniqueness on the condition that only one integer is critical there.
+  threshold it proves uniqueness on the condition that only one integer is critical there,
+  and it checks this condition by computer for $k\le62$.
 
 We found Bitmatico's text after completing the proof in this repository. Two things are new
 here as far as we know. One is the unique optimal set at the threshold for every $k$, without

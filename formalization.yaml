@@ -32,7 +32,7 @@
       "id": "https://github.com/Guillerblues/erdos-856-first-change",
       "location": "paper/main.pdf, Theorems 1 and 2",
       "relationship": "other",
-      "note": "Contains the proof that the Lean code follows. It was developed independently of the text by Bitmatico listed below, which appeared first and covers most of the same statements. New here as far as we know: part (c) of Theorem 1 for every k, without the assumption that only one integer is critical at the threshold. The special case k = 3, N ≤ 35 was published earlier by the same author with a different, purely finite proof (Left to Solve lemma listed below). No claim of priority is made."
+      "note": "Contains the proof that the Lean code follows. It was developed independently of the text by Bitmatico listed below, which appeared first and covers most of the same statements. New here as far as we know: part (c) of Theorem 1 for every k, without the assumption that only one integer is critical at the threshold. Bitmatico checks that assumption by computer for k ≤ 62. The special case k = 3, N ≤ 35 was published earlier by the same author with a different, purely finite proof (Left to Solve lemma listed below). No claim of priority is made."
     },
     {
       "title": "First change of the optimal set for triples (Left to Solve lemma 2f3620ba53fcaa3dc876)",
