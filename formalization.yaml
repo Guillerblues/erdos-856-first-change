@@ -2,7 +2,7 @@
   "version": "v0.4",
   "project": {
     "name": "The first change of the optimal set in harmonic LCM avoidance",
-    "description": "Fix k ≥ 3 and consider the subsets of {1, ..., N} that contain no k distinct members with the same pairwise least common multiple. Erdős problem 856 asks how fast the largest sum of reciprocals of such a set grows with N. This project determines the optimal sets themselves, for every k, up to and including an explicit threshold T_k. For N < T_k the unique optimal set consists of the integers up to N whose number of distinct prime factors is not k - 1. The threshold T_k is the least N for which some integer x with exactly k - 2 distinct prime factors has the property that the primes p ≤ N/x not dividing x have reciprocal sum greater than 1. At N = T_k the unique optimal set arises by replacing one squarefree integer x by its multiples xp, where p runs through those primes, and the increase of the optimum is computed exactly. The threshold always exists, it is at most five times the product of any k - 2 distinct primes greater than 5, and it is the first N at which the initial description fails. It equals 35 for k = 3, where 7 is replaced by 14, 21 and 35 with a gain of 1/210, and it equals 385 for k = 4. For k = 10 it is smaller than 5·7·11·13·17·19·23·29·31, so the pattern of the first cases does not persist. The growth of the optimum for large N is not addressed. The optimal sets below the threshold were first described by Bitmatico, who published a proof by hand on 23 December 2026. As far as we know, the unique optimal set at the threshold for every k and the formal proof are new.",
+    "description": "Fix k ≥ 3 and consider the subsets of {1, ..., N} that contain no k distinct members with the same pairwise least common multiple. Erdős problem 856 asks how fast the largest sum of reciprocals of such a set grows with N. This project determines the optimal sets themselves, for every k, up to and including an explicit threshold T_k. For N < T_k the unique optimal set consists of the integers up to N whose number of distinct prime factors is not k - 1. The threshold T_k is the least N for which some integer x with exactly k - 2 distinct prime factors has the property that the primes p ≤ N/x not dividing x have reciprocal sum greater than 1. At N = T_k the unique optimal set arises by replacing one squarefree integer x by its multiples xp, where p runs through those primes, and the increase of the optimum is computed exactly. The threshold always exists, it is at most five times the product of any k - 2 distinct primes greater than 5, and it is the first N at which the initial description fails. It equals 35 for k = 3, where 7 is replaced by 14, 21 and 35 with a gain of 1/210, and it equals 385 for k = 4. For k = 10 it is smaller than 5·7·11·13·17·19·23·29·31, so the pattern of the first cases does not persist. The growth of the optimum for large N is not addressed. Most of these statements were published before and are proved again here by an independent argument. The case k = 3 with N ≤ 35 appeared on the Left to Solve wiki on 21 December 2026, by the same author. Bitmatico published a proof by hand for every k on 23 December 2026. It contains the threshold, the optimal sets below it, the failure of the initial set at it and the product bound. It also describes the optimal set at the threshold when only one integer is critical there. The extension beyond these sources is the unique optimal set at the threshold for every k without that condition (declaration at_threshold). As far as we know, that extension and the formal proof are new.",
     "authors": [
       "Guillerblues"
     ],
@@ -25,14 +25,14 @@
   "sources": [
     {
       "title": "The first change of the optimal set in harmonic LCM avoidance",
-      "type": "original-proof",
+      "type": "paper",
       "authors": [
         "Guillerblues"
       ],
       "id": "https://github.com/Guillerblues/erdos-856-first-change",
       "location": "paper/main.pdf, Theorems 1 and 2",
-      "relationship": "other",
-      "note": "Contains the proof that the Lean code follows. It was developed independently of the text by Bitmatico listed below, which appeared first and covers most of the same statements. New here as far as we know: part (c) of Theorem 1 for every k, without the assumption that only one integer is critical at the threshold. Bitmatico checks that assumption by computer for k ≤ 62. The special case k = 3, N ≤ 35 was published earlier by the same author with a different, purely finite proof (Left to Solve lemma listed below). No claim of priority is made."
+      "relationship": "formalizes",
+      "note": "Paper of this repository, written together with the Lean code and proved by the same argument. Most of its statements were published before in the two sources listed next, and it proves them again. It goes beyond them in one point, part (c) of Theorem 1. There the optimal set at the threshold is unique for every k, without the assumption that only one integer is critical at the threshold. As far as we know this extension is new. No claim of priority is made for anything else."
     },
     {
       "title": "First change of the optimal set for triples (Left to Solve lemma 2f3620ba53fcaa3dc876)",
@@ -41,8 +41,8 @@
         "Guillerblues"
       ],
       "id": "https://wiki.lefttosolve.com/api/lemmas/2f3620ba53fcaa3dc876",
-      "relationship": "other",
-      "note": "Earlier publication by the same author of the case k = 3, N ≤ 35. The present development proves it again as a special case of the general theorem and reuses neither the proof nor the code."
+      "relationship": "independently-proves",
+      "note": "Published on 21 December 2026 by the same author. It is the case k = 3 with N ≤ 35, with the optimal set at 35 and the gain 1/210. The present development proves it again as a special case of the general theorem (triples_at_thirty_five) and reuses neither the proof nor the code."
     },
     {
       "title": "Erdős Problem 856: the first change of the optimal set for every k ≥ 3",
@@ -52,8 +52,8 @@
       ],
       "id": "https://doi.org/10.5281/zenodo.25561431",
       "location": "Theorems 1 and 2",
-      "relationship": "other",
-      "note": "Published on 23 December 2026, with a proof by hand and no Lean proof. Defines the same threshold for every k, proves that the initial set is the unique optimum below it and not optimal at it, and proves the bound 5·7·11···p_{k+1}, strict for all k ≥ 10. Proves uniqueness at the threshold if only one integer is critical there. Found after the present proof was complete and not used in it."
+      "relationship": "independently-proves",
+      "note": "Published on 23 December 2026, with a proof by hand and no Lean proof. Its results proved again here are the threshold for every k, the unique optimum below it (before_threshold), the failure of the initial set at it (first_change), the bound 5·7·11···p_{k+1} (threshold_le) and its strictness for k = 10 (threshold_ten_lt). It proves uniqueness at the threshold only if one integer is critical there, and checks that condition by computer for k ≤ 62. The declaration at_threshold removes the condition for every k, and that is the extension beyond this source. It was found after the present proof was complete and is not used in it."
     },
     {
       "title": "Some extremal problems in combinatorial number theory",
@@ -113,8 +113,8 @@
       ],
       "id": "https://doi.org/10.5281/zenodo.25377434",
       "location": "Version 2, 18 December 2026",
-      "relationship": "background",
-      "note": "Growth of the optimum. Also determines the optimum for k = 4 and N = 30, a case of before_threshold."
+      "relationship": "independently-proves",
+      "note": "Determines the optimum for k = 4 and N = 30, which is a case of before_threshold and is proved again here. The rest of the text concerns the growth of the optimum and is only background."
     },
     {
       "title": "Optimal primitive sets with restricted primes",
