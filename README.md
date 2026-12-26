@@ -32,8 +32,9 @@ least $N$ at which some integer is critical.
 The reason is an exchange. If $\omega(y)=k-1$, then $y$ and the $k-1$ quotients that
 lose one prime of $y$ completely form a forbidden tuple. So $y$ can be used only if one of the
 quotients, say $x$, is given up. Giving up $x$ costs $1/x$. Its multiples $xp$ bring
-in $1/x$ times the reciprocal sum of the available primes $p$. They win as soon as
-that sum exceeds 1.
+in $1/x$ times the reciprocal sum of the available primes $p$. So the replacement
+increases the total exactly when that sum exceeds 1. At the threshold the paper proves
+that the new set is admissible.
 
 | $k$ | $T_k$ | integer $x$ that is replaced | multiples added |
 | --- | --- | --- | --- |
@@ -46,19 +47,21 @@ that sum exceeds 1.
 | 9 | 1078282205 | 7·11·13·17·19·23·29 | 3 |
 | 10 | 30898362495 | 3·5·7·11·13·17·19·23 | 51 |
 
-Lean proves the rows $k=3$ and $k=4$, and that $T_{10}$ is smaller than the next
-number in the pattern $5\cdot7\cdot11\cdots$. The other entries come from the Python
-script.
+Lean proves that $T_3=35$ and $T_4=385$, that 7 is replaced by 14, 21 and 35 for
+$k=3$, and that $T_{10}$ is smaller than the next number in the pattern
+$5\cdot7\cdot11\cdots$. For $k=4$ the entry $x=7\cdot11$ follows from Lemma 19 of the
+paper, because 5 is the only prime factor of 385 that is at most 5. The other entries
+come from the Python script.
 
 ## Earlier work
 
-* The case $k=3$ was published by Guillerblues on the
+* The case $k=3$ was published by the author, as Guillerblues, on the
   [Left to Solve wiki](https://wiki.lefttosolve.com/api/lemmas/2f3620ba53fcaa3dc876), with a
   different and purely finite proof.
 * [Henriksson](https://doi.org/10.5281/zenodo.25377434) determined the maximum for $k=4$ and
   $N=30$, which is a case of the first statement above.
 * [Bitmatico](https://doi.org/10.5281/zenodo.25561431) extended the argument for $k=3$ to every
-  $k$ and published it on 23 December 2026, with a proof by hand. That text defines the same
+  $k$ and published it on 23 December 2026, without a formal proof. That text defines the same
   threshold, proves the first statement above, and shows that
   $T_k\le5\cdot7\cdot11\cdots p_{k+1}$, with strict inequality for all $k\ge10$. At the
   threshold it proves uniqueness on the condition that only one integer is critical there,
@@ -182,8 +185,8 @@ and the bounds of Tang and Zhang
 ([PALOMAR-2026-12-15-000008](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000008)).
 Those results concern large $N$ and do not overlap with this one.
 
-Guillerblues directed the work and is responsible for it. AI agents found the
-argument, wrote the Lean proof and the script, and drafted the paper. The
+Guillermo J. Pérez Alberto directed the work and is responsible for it. AI agents found
+the argument, wrote the Lean proof and the script, and drafted the paper. The
 [production notes](paper/process.md) and the [metadata](formalization.yaml) say which
 system did what.
 

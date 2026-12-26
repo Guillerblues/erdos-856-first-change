@@ -2,12 +2,12 @@
   "version": "v0.4",
   "project": {
     "name": "The first change of the optimal set in harmonic LCM avoidance",
-    "description": "Fix k ≥ 3 and consider the subsets of {1, ..., N} that contain no k distinct members with the same pairwise least common multiple. Erdős problem 856 asks how fast the largest sum of reciprocals of such a set grows with N. This project determines the optimal sets themselves, for every k, up to and including an explicit threshold T_k. For N < T_k the unique optimal set consists of the integers up to N whose number of distinct prime factors is not k - 1. The threshold T_k is the least N for which some integer x with exactly k - 2 distinct prime factors has the property that the primes p ≤ N/x not dividing x have reciprocal sum greater than 1. At N = T_k the unique optimal set arises by replacing one squarefree integer x by its multiples xp, where p runs through those primes, and the increase of the optimum is computed exactly. The threshold always exists, it is at most five times the product of any k - 2 distinct primes greater than 5, and it is the first N at which the initial description fails. It equals 35 for k = 3, where 7 is replaced by 14, 21 and 35 with a gain of 1/210, and it equals 385 for k = 4. For k = 10 it is smaller than 5·7·11·13·17·19·23·29·31, so the pattern of the first cases does not persist. The growth of the optimum for large N is not addressed. Most of these statements were published before and are proved again here by an independent argument. The case k = 3 with N ≤ 35 appeared on the Left to Solve wiki on 21 December 2026, by the same author. Bitmatico published a proof by hand for every k on 23 December 2026. It contains the threshold, the optimal sets below it, the failure of the initial set at it and the product bound. It also describes the optimal set at the threshold when only one integer is critical there. The extension beyond these sources is the unique optimal set at the threshold for every k without that condition (declaration at_threshold). As far as we know, that extension and the formal proof are new.",
+    "description": "Fix k ≥ 3 and consider the subsets of {1, ..., N} that contain no k distinct members with the same pairwise least common multiple. Erdős problem 856 asks how fast the largest sum of reciprocals of such a set grows with N. This project determines the optimal sets themselves, for every k, up to and including an explicit threshold T_k. For N < T_k the unique optimal set consists of the integers up to N whose number of distinct prime factors is not k - 1. The threshold T_k is the least N for which some integer x with exactly k - 2 distinct prime factors has the property that the primes p ≤ N/x not dividing x have reciprocal sum greater than 1. At N = T_k the unique optimal set arises by replacing one squarefree integer x by its multiples xp, where p runs through those primes, and the increase of the optimum is computed exactly. The threshold always exists, it is at most five times the product of any k - 2 distinct primes greater than 5, and it is the first N at which the initial description fails. It equals 35 for k = 3, where 7 is replaced by 14, 21 and 35 with a gain of 1/210, and it equals 385 for k = 4. For k = 10 it is smaller than 5·7·11·13·17·19·23·29·31, so the pattern of the first cases does not persist. The growth of the optimum for large N is not addressed. Most of these statements were published before and are proved again here by an independent argument. The case k = 3 with N ≤ 35 appeared on the Left to Solve wiki on 21 December 2026, by the same author. Bitmatico published a proof for every k on 23 December 2026, without a formalization. It contains the threshold, the optimal sets below it, the failure of the initial set at it and the product bound. It also describes the optimal set at the threshold when only one integer is critical there. The extension beyond these sources is the unique optimal set at the threshold for every k without that condition (declaration at_threshold). As far as we know, that extension and the formal proof are new.",
     "authors": [
-      "Guillerblues"
+      "Guillermo J. Pérez Alberto"
     ],
     "responsible_maintainers": [
-      "Guillerblues"
+      "Guillermo J. Pérez Alberto"
     ],
     "license": "Apache-2.0"
   },
@@ -27,7 +27,7 @@
       "title": "The first change of the optimal set in harmonic LCM avoidance",
       "type": "paper",
       "authors": [
-        "Guillerblues"
+        "Guillermo J. Pérez Alberto"
       ],
       "id": "https://github.com/Guillerblues/erdos-856-first-change",
       "location": "paper/main.pdf, Theorems 1 and 2",
@@ -35,10 +35,10 @@
       "note": "Paper of this repository, written together with the Lean code and proved by the same argument. Most of its statements were published before in the two sources listed next, and it proves them again. It goes beyond them in one point, part (c) of Theorem 1. There the optimal set at the threshold is unique for every k, without the assumption that only one integer is critical at the threshold. As far as we know this extension is new. No claim of priority is made for anything else."
     },
     {
-      "title": "First change of the optimal set for triples (Left to Solve lemma 2f3620ba53fcaa3dc876)",
+      "title": "Erdős 856 — Unique harmonic LCM optimizers for triples through 35 and the first gain of 1/210 (Left to Solve lemma 2f3620ba53fcaa3dc876)",
       "type": "web discussion",
       "authors": [
-        "Guillerblues"
+        "Guillermo J. Pérez Alberto (as Guillerblues)"
       ],
       "id": "https://wiki.lefttosolve.com/api/lemmas/2f3620ba53fcaa3dc876",
       "relationship": "independently-proves",
@@ -53,7 +53,7 @@
       "id": "https://doi.org/10.5281/zenodo.25561431",
       "location": "Theorems 1 and 2",
       "relationship": "independently-proves",
-      "note": "Published on 23 December 2026, with a proof by hand and no Lean proof. Its results proved again here are the threshold for every k, the unique optimum below it (before_threshold), the failure of the initial set at it (first_change), the bound 5·7·11···p_{k+1} (threshold_le) and its strictness for k = 10 (threshold_ten_lt). It proves uniqueness at the threshold only if one integer is critical there, and checks that condition by computer for k ≤ 62. The declaration at_threshold removes the condition for every k, and that is the extension beyond this source. It was found after the present proof was complete and is not used in it."
+      "note": "Published on 23 December 2026, with a proof that is not formalized. Its results proved again here are the threshold for every k, the unique optimum below it (before_threshold), the failure of the initial set at it (first_change), the bound 5·7·11···p_{k+1} (threshold_le) and its strictness for k = 10 (threshold_ten_lt). It proves uniqueness at the threshold only if one integer is critical there, and checks that condition by computer for k ≤ 62. The declaration at_threshold removes the condition for every k, and that is the extension beyond this source. It was found after the present proof was complete and is not used in it."
     },
     {
       "title": "Some extremal problems in combinatorial number theory",
@@ -215,11 +215,11 @@
         "tool_setup": "Reviewed the first proof on paper, reorganized the argument, wrote the Lean proof for general k, adapted the verification script, and drafted the paper and the documentation."
       }
     ],
-    "notes": "Guillerblues directed the work, selected what to present and is responsible for it. AI agents produced the mathematics, the code and the text. The nine deliberate sorry placeholders occur only in Challenge.lean. The finite checks use decide +kernel, not native_decide. More details are in paper/process.md."
+    "notes": "Guillermo J. Pérez Alberto directed the work, selected what to present and is responsible for it. AI agents produced the mathematics, the code and the text. The nine deliberate sorry placeholders occur only in Challenge.lean. The finite checks use decide +kernel, not native_decide. More details are in paper/process.md."
   },
   "review": {
     "status": "self-assessed",
-    "notes": "The first proof on paper was reviewed by Claude Opus 5.6, a model that had also contributed ideas to the project. The present Lean proof, script and paper were checked by the agents that produced them, with Lean, an axiom report, a full printed comparison of the statements in Challenge and Solution, and a separate exact computation that does not use the Lean code. The mechanical verification used by the Palomar registry, which includes Comparator and two further kernels, passed on GitHub Actions on 25 December 2026. No human expert and no external reviewer has examined them."
+    "notes": "The first proof on paper was reviewed by Claude Opus 5.6, a model that had also contributed ideas to the project. The present Lean proof, script and paper were checked by the agents that produced them, with Lean, an axiom report, a full printed comparison of the statements in Challenge and Solution, and a separate exact computation that does not use the Lean code. The mechanical verification used by the Palomar registry, which includes Comparator and two further kernels, passed on GitHub Actions on 25 December 2026. On 26 December 2026 GPT-6.3 Astra, the model that had written the first proof on paper, read version 2 of the paper in a new session. It found no error in the proofs and asked for corrections to the wording, which were made. No human expert and no external reviewer has examined them."
   },
   "fidelity": {
     "divergences": "The Lean statements and the theorems of the paper agree up to these conventions. N / x is the integer quotient, which does not change a sum over primes p ≤ N/x. The optimum f k N is a supremum of real numbers, while the reciprocal sums of primes are rational numbers cast to the reals. Unique optimality (IsUniqueMax) means that every other admissible subset of [1, N] has a strictly smaller sum. N = 0 is allowed and gives empty sets. The paper also contains remarks that are not formalized: the values of T_k for 5 ≤ k ≤ 9, the exact value of T_10, a comparison for large k, and the optimal sets for k = 3 and 36 ≤ N ≤ 45."

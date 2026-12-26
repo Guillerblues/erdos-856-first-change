@@ -9,27 +9,27 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newcommand{\lcm}{\operatorname{lcm}}
 \title{The first change of the optimal set in harmonic LCM avoidance}
-\author{Guillerblues}
-\date{December 2026}
+\author{Guillermo J. Pérez Alberto}
+\date{December 2026, version 2}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Fix $k\ge3$. Among the subsets of $\{1,\dots,N\}$ that contain no $k$ distinct integers with the same pairwise least common multiples, we look for the one with the largest sum of reciprocals. For small $N$ it is the set of integers whose number of distinct prime factors is not $k-1$, and no other set does as well. We determine the first $N$ at which this fails and the unique optimal set at that point. One squarefree integer $x$ with $k-2$ prime factors leaves the set, and its multiples $xp$ by the primes $p\le N/x$ that do not divide $x$ enter. The change occurs at $35$ for $k=3$ and at $385$ for $k=4$. For every $k$ it occurs no later than $5\cdot7\cdot11\cdots p_{k+1}$, where $p_i$ is the $i$-th prime, but for $k=10$ it occurs earlier. Most of these results were first published by Bitmatico, with a proof by hand. We found them independently, and all of them have now been proved in Lean. The uniqueness at the point of change for every $k$ is new as far as we know. The growth of the optimal sum for large $N$, which is the question raised by Erd\H{o}s, is not addressed.
+Fix $k\ge3$. Among the subsets of $\{1,\dots,N\}$ that contain no $k$ distinct integers with the same pairwise least common multiples, we look for the one with the largest sum of reciprocals. For small $N$ it is the set of integers whose number of distinct prime factors is not $k-1$, and no other set does as well. We determine the first $N$ at which this fails and the unique optimal set at that point. One squarefree integer $x$ with $k-2$ prime factors leaves the set, and its multiples $xp$ by the primes $p\le N/x$ that do not divide $x$ enter. The change occurs at $35$ for $k=3$ and at $385$ for $k=4$. For every $k$ it occurs no later than $5\cdot7\cdot11\cdots p_{k+1}$, where $p_i$ is the $i$-th prime, but for $k=10$ it occurs earlier. Most of these results were first published by Bitmatico, without a formal proof. We found them independently, and all of them have now been proved in Lean. The uniqueness at the point of change for every $k$ is new as far as we know. The growth of the optimal sum for large $N$, which is the question raised by Erd\H{o}s, is not addressed.
 \end{abstract}
 
 \section{The problem and the result}
 
-Call $k$ distinct positive integers a \emph{forbidden $k$-tuple} if every two of them have the same least common multiple (LCM). For instance, $2,3,6$ is a forbidden triple, because the LCM is always $6$. The common value is also the LCM of the whole tuple, and we call it the LCM of the tuple. A set of positive integers is \emph{admissible} if it contains no forbidden $k$-tuple. For a finite set $A$ write $H(A)=\sum_{a\in A}1/a$, and let $f_k(N)$ be the largest value of $H(A)$ over the admissible subsets $A$ of $[N]=\{1,\dots,N\}$. An admissible subset of $[N]$ that attains this value is called \emph{optimal}.
+Let $k\ge3$ be an integer. Call $k$ distinct positive integers a \emph{forbidden $k$-tuple} if every two of them have the same least common multiple (LCM). For instance, $2,3,6$ is a forbidden triple, because the LCM is always $6$. The common value is also the LCM of the whole tuple, and we call it the LCM of the tuple. A set of positive integers is \emph{admissible} if it contains no forbidden $k$-tuple. For a finite set $A$ write $H(A)=\sum_{a\in A}1/a$. For an integer $N\ge0$ let $[N]=\{1,\dots,N\}$, so that $[0]$ is empty, and let $f_k(N)$ be the largest value of $H(A)$ over the admissible subsets $A$ of $[N]$. An admissible subset of $[N]$ that attains this value is called \emph{optimal}.
 
-Erd\H{o}s \cite{erdos} showed that $f_k(N)=o(\log N)$ for each fixed $k\ge3$ and asked how far this can be improved. The question is Problem 856 in Bloom's collection \cite{bloom}. Tang and Zhang \cite{tang}, Luo, Yang and Zhu \cite{luo} and Henriksson \cite{henriksson} study the growth of $f_k(N)$. We look at the other end of the range and ask for the optimal sets themselves when $N$ is small.
+Erd\H{o}s \cite{erdos} showed on page 127 that $f_k(N)=o(\log N)$ for each fixed $k\ge3$. His proof compares the product of $H(A)$ and the sum of $1/p$ over the primes $p\le N$ with $k\sum_{t\le N^2}1/t$, and it gives the stronger bound $f_k(N)=O_k(\log N/\log\log N)$. He asked how far this can be improved. The question is Problem 856 in Bloom's collection \cite{bloom}. Tang and Zhang \cite{tang}, Luo, Yang and Zhu \cite{luo} and Henriksson \cite{henriksson} study the growth of $f_k(N)$. We look at the other end of the range and ask for the optimal sets themselves when $N$ is small.
 
-Throughout, $p$, $q$ and $r$ denote primes, and $\omega(n)$ is the number of distinct primes dividing $n$, which we call the \emph{rank} of $n$. For a positive integer $x$ and a real number $t\ge0$ let
+Throughout, $p$, $q$ and $r$ denote primes. The \emph{rank} $\omega(n)$ of a positive integer $n$ is the number of distinct primes dividing $n$. An integer of a given rank is always understood to be positive. For a positive integer $x$ and a real number $t\ge0$ let
 \[S_x(t)=\sum_{p\le t,\ p\nmid x}\frac1p.\]
 
 One observation drives the whole argument. Let $y$ have rank $k-1$, and for each prime $p$ dividing $y$ divide $y$ by the full power of $p$ that it contains. The $k-1$ quotients have rank $k-2$. Together with $y$ they form a forbidden $k$-tuple, because every two of these $k$ numbers have LCM $y$. An admissible set that contains $y$ must therefore omit one of the quotients. The set
 \[B_N=\{n\in[N]:\omega(n)\ne k-1\}\]
-settles this conflict by giving up all numbers of rank $k-1$. The alternative is to give up some $x$ of rank $k-2$, at a cost of $1/x$, and so to make room for multiples of $x$ by powers of other primes. We shall see that these multiples can only make up for the loss if $S_x(N/x)>1$.
+settles this conflict by giving up all numbers of rank $k-1$. The alternative is to give up some $x$ of rank $k-2$, at a cost of $1/x$, and so to make room for multiples of $x$ by powers of other primes. We shall prove that an optimal subset of $[N]$ can omit an integer $x\le N$ of rank $k-2$ only if $S_x(N/x)>1$.
 
 This suggests the following definitions. A positive integer $x$ is \emph{critical at $N$} if $\omega(x)=k-2$ and $S_x(N/x)>1$. The \emph{threshold} $T_k$ is the least $N$ at which some integer is critical.
 
@@ -55,14 +55,14 @@ and $f_3(35)=f_3(34)+1/210$. Moreover,
 
 Let $p_i$ be the $i$-th prime. Theorem \ref{main}(a) with $R=\{7,11,\dots,p_{k+1}\}$ gives $T_k\le5\cdot7\cdot11\cdots p_{k+1}$. By Theorem \ref{values} this bound is attained for $k=3$ and $k=4$ but not for $k=10$. Section \ref{sec:values} lists $T_k$ for $k\le10$ and explains the difference. The thresholds grow quickly. For $k=10$ the simple set $B_N$ is still optimal at $N=3\cdot10^{10}$.
 
-Part of this has appeared before. The case $k=3$ was published by the author on the Left to Solve wiki \cite{lts}. Henriksson \cite{henriksson} determined $f_4(30)$, which is a case of part (b). Bitmatico \cite{bitmatico} then extended the argument for $k=3$ to every $k$. That text introduces the same threshold, proves part (b), and shows that the bound $T_k\le5\cdot7\cdot11\cdots p_{k+1}$ holds for every $k$ and is strict for all $k\ge10$. At $N=T_k$ it shows that $B_N$ is not optimal, and that $W$ is the unique optimal set if only one integer is critical at $T_k$. A computation reported there finds just one critical integer for every $k\le62$. We learned of it after completing our own proof. Two things are new here as far as we know. Part (c) holds for every $k$ without that condition, and there is a formal proof.
+Part of this has appeared before. The case $k=3$ was published by the author, under the user name Guillerblues, on the Left to Solve wiki \cite{lts}. Henriksson \cite{henriksson} determined $f_4(30)$, which is a case of part (b). Bitmatico \cite{bitmatico} then extended the argument for $k=3$ to every $k$. That text introduces the same threshold, proves part (b), and shows that the bound $T_k\le5\cdot7\cdot11\cdots p_{k+1}$ holds for every $k$ and is strict for all $k\ge10$. At $N=T_k$ it shows that $B_N$ is not optimal, and that $W$ is the unique optimal set if only one integer is critical at $T_k$. A computation reported there finds just one critical integer for every $k\le62$. We learned of Bitmatico's text after completing our own proof. Two things are new here as far as we know. Part (c) holds for every $k$ without that condition, and there is a formal proof.
 
 Both theorems have been proved in Lean 4. Section \ref{sec:formal} gives the details. Sections \ref{sec:cofactors} to \ref{sec:values} contain a complete proof that follows the same steps.
 
 \section{Forbidden tuples and cofactors}\label{sec:cofactors}
 
 \begin{lemma}\label{cofactors}
-Let $C$ be a set of $k$ pairwise coprime divisors of a positive integer $L$. Then the numbers $L/c$ with $c\in C$ form a forbidden $k$-tuple with LCM $L$. Every forbidden $k$-tuple arises in this way.
+Let $C$ be a set of $k$ pairwise coprime positive divisors of a positive integer $L$. Then the numbers $L/c$ with $c\in C$ form a forbidden $k$-tuple with LCM $L$. Every forbidden $k$-tuple arises in this way.
 \end{lemma}
 \begin{proof}
 If $c$ and $d$ divide $L$, then $\lcm(L/c,L/d)=L/\gcd(c,d)$. This equals $L$ exactly when $c$ and $d$ are coprime. For the last statement, let $L$ be the LCM of a forbidden $k$-tuple, and let $C$ be the set of the numbers $L/a$, where $a$ runs through the members.
@@ -130,10 +130,10 @@ so $x$ is critical at $5x$. This proves Theorem \ref{main}(a). It also shows tha
 \begin{equation}\label{range}
 N\le5\prod_{p\in R}p\quad\text{for every set $R$ of $k-2$ primes greater than $5$.}
 \end{equation}
-This inequality is all that we use about $N$ in this section and the next.
+In this section and the next we use nothing else about $N$, except that Proposition \ref{swapfree} also assumes $N\le5x$ when $k\le4$.
 
 \begin{lemma}\label{rank}
-Let $m\le N$, where $N$ satisfies \eqref{range}. Then $\omega(m)\le k$, and if $\omega(m)=k$, then $30$ divides $m$.
+Let $m\le N$ be a positive integer, where $N$ satisfies \eqref{range}. Then $\omega(m)\le k$, and if $\omega(m)=k$, then $30$ divides $m$.
 \end{lemma}
 \begin{proof}
 Let $\omega(m)\ge k$. Suppose that $k-2$ of the primes dividing $m$ are greater than $5$, and let $R$ be a set of $k-2$ such primes. At least two more primes divide $m$, and their product is at least $6$. So $m\ge6\prod_{p\in R}p>N$ by \eqref{range}, a contradiction. Hence at most $k-3$ of the primes dividing $m$ are greater than $5$. Only the three primes $2$, $3$ and $5$ remain, so $\omega(m)=k$ and all three divide $m$.
@@ -150,7 +150,7 @@ show that $v$ is coprime to $2u-1$ and to $2u+1$ as well. The least prime factor
 \end{proof}
 
 \begin{lemma}\label{squares}
-Let $m\le N$, where $N$ satisfies \eqref{range}, and let $\omega(m)=k$. Then there are at most $k-3$ primes $p$ such that $p^2$ divides $m$.
+Let $m\le N$ be a positive integer with $\omega(m)=k$, where $N$ satisfies \eqref{range}. Then there are at most $k-3$ primes $p$ such that $p^2$ divides $m$.
 \end{lemma}
 \begin{proof}
 Let $s$ be the product of the primes dividing $m$. Suppose that $m$ is divisible by the squares of $k-2$ primes, and let $u$ be the product of these primes. Then $us$ divides $m$. Exactly two primes divide $m$ but not $u$. By Lemma \ref{newprime} there is a prime $q<6u$ that does not divide $u$ and differs from those two. So $q$ does not divide $m$, and since $30$ divides $m$ by Lemma \ref{rank}, we have $q>5$. Let $R$ consist of $q$ and the $k-3$ primes greater than $5$ that divide $m$. Then \eqref{range} gives
@@ -181,7 +181,7 @@ Let $c_0$ be the cofactor $1$ if $1$ is a cofactor, and any cofactor otherwise. 
 \end{proof}
 
 \begin{proposition}\label{swapfree}
-Let $N$ satisfy \eqref{range}, let $x$ be a squarefree integer, and let $q$ be a prime with $N\le xq$, where $q\le5$ if $k\le4$. Let $A$ be a subset of $[N]$ with $x\notin A$, and suppose that every member of $A$ of rank $k-1$ has the form $xp$ with $p\nmid x$. Then $A$ is admissible.
+Let $N$ satisfy \eqref{range}, and let $x$ be a squarefree integer of rank $k-2$. If $k\le4$, suppose also that $N\le5x$. Let $A$ be a subset of $[N]$ with $x\notin A$, and suppose that every member of $A$ of rank $k-1$ has the form $xp$ with $p\nmid x$. Then $A$ is admissible.
 \end{proposition}
 \begin{proof}
 Suppose that $A$ contains a forbidden $k$-tuple, and let $L$ be its LCM. By Proposition \ref{middle}, some member has rank $k-1$ and $\omega(L)$ is $k-1$ or $k$.
@@ -190,7 +190,7 @@ Suppose first that $\omega(L)=k-1$. The $k$ cofactors are pairwise coprime divis
 
 Suppose now that $\omega(L)=k$. Let $c_1$ be the cofactor of a member of rank $k-1$, and write $L/c_1=xp$ with $p\nmid x$. We claim that $p$ divides every cofactor $c$ other than $1$ and $c_1$ for which $L/c$ does not have rank $k-2$. Suppose that $p$ does not divide such a $c$. As $c$ is coprime to $c_1$, it divides $xp$, and therefore it divides $x$. Let $r$ be a prime dividing $c$. If $r$ divided $L/c$, then $r^2$ would divide $L=c_1xp$, and hence $x$, which is squarefree. So $r$ does not divide $L/c$, and $L/c$ has rank less than $k$. By Lemma \ref{lowrank} its rank is $k-1$. Hence $L/c=xp'$ for some prime $p'\nmid x$, and $cxp'=L=c_1xp$ gives $cp'=c_1p$. Since $p\nmid c$, we get $p=p'$ and $c=c_1$, a contradiction. This proves the claim.
 
-At most one cofactor is divisible by $p$, because cofactors are pairwise coprime. If $1$ is not a cofactor, then no member has rank $k-2$ by Lemma \ref{fullrank}, so there are at most two cofactors, $c_1$ and one divisible by $p$. This contradicts $k\ge3$. So $1$ is a cofactor and $L\in A$. By Lemma \ref{fullrank} there are at most four cofactors, namely $1$, $c_1$, one that belongs to a member of rank $k-2$ and one divisible by $p$. Hence $k\le4$, so $q\le5$ and $L\le N\le5x$. On the other hand, some prime $r$ divides $L$ but not $xp$, since $xp$ has rank $k-1$. Then $r$ divides $c_1$ and $r\ne p$, so $L=c_1xp\ge rpx\ge6x$, a contradiction.
+At most one cofactor is divisible by $p$, because cofactors are pairwise coprime. If $1$ is not a cofactor, then no member has rank $k-2$ by Lemma \ref{fullrank}, so there are at most two cofactors, $c_1$ and one divisible by $p$. This contradicts $k\ge3$. So $1$ is a cofactor and $L\in A$. By Lemma \ref{fullrank} there are at most four cofactors, namely $1$, $c_1$, one that belongs to a member of rank $k-2$ and one divisible by $p$. Hence $k\le4$, and $L\le N\le5x$ by assumption. On the other hand, some prime $r$ divides $L$ but not $xp$, since $xp$ has rank $k-1$. Then $r$ divides $c_1$ and $r\ne p$, so $L=c_1xp\ge rpx\ge6x$, a contradiction.
 \end{proof}
 
 \section{Optimal sets up to the threshold}
@@ -217,7 +217,7 @@ By the definition of $T$, the integer $x$ is not critical at $T-1$. Hence $S_x((
 
 For an integer $x$ critical at $T$, with $T=xq$, define its \emph{loss}
 \[\delta(x)=\frac{1-S_x(q-1)}x.\]
-This is the part of $1/x$ that the multiples $xp$ with $p<q$ do not recover, and it is positive by Lemma \ref{shape}. The last multiple $xq=T$ is the same for every critical $x$. Since $S_x(q)=S_x(q-1)+1/q$, the gain of $x$ is
+This is the part of $1/x$ that the multiples $xp$ with $p<q$ and $p\nmid x$ do not recover, and it is positive by Lemma \ref{shape}. The last multiple $xq=T$ is the same for every critical $x$. Since $S_x(q)=S_x(q-1)+1/q$, the gain of $x$ is
 \begin{equation}\label{gain}
 g(x)=\frac{S_x(T/x)-1}x=\frac1T-\delta(x).
 \end{equation}
@@ -259,7 +259,7 @@ By Theorem \ref{main}(a), $T\le35$ if $k=3$ and $T\le385$ if $k=4$. If $q\ge7$, 
 \begin{proof}[Proof of Theorem \ref{main}(c)]
 For an integer $z$ critical at $T$ let
 \[W_z=(B_T\setminus\{z\})\cup\{zp:p\le T/z,\ p\nmid z\}.\]
-This set is admissible by Lemma \ref{shape}, Lemma \ref{smallq} and Proposition \ref{swapfree}. The numbers $zp$ have rank $k-1$, so they are not in $B_T$, and $H(W_z)=H(B_T)+g(z)$. Let $A$ be an optimal subset of $[T]$. By \eqref{gain},
+By Lemma \ref{shape}, $z$ is squarefree and $T/z$ is a prime. If $k\le4$, this prime is at most $5$ by Lemma \ref{smallq}, so $T\le5z$. Proposition \ref{swapfree} now shows that $W_z$ is admissible. The numbers $zp$ have rank $k-1$, so they are not in $B_T$, and $H(W_z)=H(B_T)+g(z)$. Let $A$ be an optimal subset of $[T]$. By \eqref{gain},
 \begin{equation}\label{lower}
 H(A)\ge H(W_z)=H(B_T)+\frac1T-\delta(z)\quad\text{for every $z$ critical at $T$.}
 \end{equation}
@@ -278,7 +278,7 @@ Finally, $T=xq$ has rank $k-1$. So $B_T=B_{T-1}$, and $f_k(T)=H(B_T)+g(x)=f_k(T-
 \begin{proof}[Proof of Theorem \ref{values}]
 Theorem \ref{main}(a) gives $T_3\le35$ and $T_4\le385$. For equality we have to check that no integer is critical at $34$ or at $384$, respectively. For $k=3$ the values of $S_x(34/x)$ for $x=2,3,4,5,7$ are
 \[\frac{230456}{255255},\quad\frac{719}{770},\quad\frac{71}{105},\quad\frac56,\quad\frac56,\]
-and for $x\ge8$ we have $S_x(34/x)\le\frac12+\frac13$. For $k=4$ there are $206$ integers $x\le384$ of rank $2$, and the largest value of $S_x(384/x)$ is $S_{15}(25)=0.9656\ldots$, which is less than $1$. Lean checks both cases.
+and for $x\ge8$ we have $S_x(34/x)\le\frac12+\frac13$. For $k=4$ there are $206$ integers $x\le384$ of rank $2$, and the largest value of $S_x(384/x)$ is $S_{15}(25)=0.9656\ldots$, which is less than $1$. Lean verifies that no integer is critical at $34$ for $k=3$ or at $384$ for $k=4$.
 
 Let $k=3$, and let $35=xq$ be as in Theorem \ref{main}(c). By Lemma \ref{smallq}, $q=5$ and $x=7$. The multiples that enter are $14$, $21$ and $35$, and the gain is $(\frac{31}{30}-1)/7=\frac1{210}$.
 
@@ -306,7 +306,7 @@ $k$ & $T_k$ & $x$ & $q$ & new \\
 \end{tabular}
 \end{table}
 
-The change of pattern comes from a competition between two choices of $x$. The first is $7\cdot11\cdots p_{k+1}$. It leaves the primes $2$, $3$ and $5$ free, and they are enough to push $S_x$ above $1$. The second is $3\cdot5\cdot7\cdots p_{k-1}$. It is smaller by a factor of $p_kp_{k+1}/15$, but of the small primes only $2$ remains free. So $q$ has to be the least prime for which the reciprocals of the primes in $(p_{k-1},q]$ add up to more than $\frac12$. The second choice wins if $q<p_kp_{k+1}/3$. For $k=9$ this fails narrowly, because $23\cdot29/3=222.3\ldots$ and $q=223$. For $k=10$ it holds, because $29\cdot31/3=299.6\ldots$ and $q=277$. By Mertens' theorem $q=p_{k-1}^{\sqrt e+o(1)}$, and $\sqrt e<2$, so it also holds for all large $k$. Bitmatico \cite{bitmatico} proved that it holds for every $k\ge10$. Hence $T_k<5\cdot7\cdot11\cdots p_{k+1}$ for every $k\ge10$. The Lean proof covers only $k=10$.
+The change of pattern comes from a competition between two choices of $x$. The comparison below explains it and is not used in the proofs of Theorems \ref{main} and \ref{values}. The first choice is $7\cdot11\cdots p_{k+1}$. It leaves the primes $2$, $3$ and $5$ free, and they are enough to push $S_x$ above $1$. The second is $3\cdot5\cdot7\cdots p_{k-1}$. It is smaller by a factor of $p_kp_{k+1}/15$, but of the small primes only $2$ remains free. So $q$ has to be the least prime for which the reciprocals of the primes in $(p_{k-1},q]$ add up to more than $\frac12$. The second choice wins if $q<p_kp_{k+1}/3$. For $k=9$ this fails narrowly, because $23\cdot29/3=222.3\ldots$ and $q=223$. For $k=10$ it holds, because $29\cdot31/3=299.6\ldots$ and $q=277$. By Mertens' theorem $q=p_{k-1}^{\sqrt e+o(1)}$, and $\sqrt e<2$, so it also holds for all sufficiently large $k$, but this argument does not say from which $k$ on. Bitmatico \cite{bitmatico} proved that it holds for every $k\ge10$, and hence that $T_k<5\cdot7\cdot11\cdots p_{k+1}$ for every $k\ge10$. We do not prove this here. The Lean proof covers only $k=10$.
 
 The change at the threshold need not be permanent. An exhaustive search for $k=3$ shows that $(B_N\setminus\{7\})\cup\{14,21,35\}$ is the unique optimal set for $35\le N\le41$, and that $B_N$ is again the unique optimal set for $42\le N\le45$. The integer $42$ has rank $3$ and belongs to $B_{42}$, but it cannot be combined with $14$ and $21$, because $14,21,42$ is a forbidden triple. Bitmatico \cite{bitmatico} carried such searches up to $N=104$ for $k=3$ and up to $N=460$ for $k=4$.
 
@@ -314,7 +314,7 @@ The change at the threshold need not be permanent. An exhaustive search for $k=3
 
 The repository \cite{repo} contains a proof of Theorems \ref{main} and \ref{values} in Lean 4.37.1 with Mathlib. The definitions of forbidden $k$-tuples and of $f_k$ are those of Formal Conjectures \cite{fc}. Table \ref{lean} matches the statements with the declarations, which are in the namespace \texttt{FirstChange856}. The proof depends only on the three standard axioms of Lean. The finite checks in Lemma \ref{smallq} and in the proof of Theorem \ref{values} are evaluated by the Lean kernel with integer bounds for $10^6S_x(t)$.
 
-A separate Python script in the repository recomputes all the numbers with exact arithmetic. For each $k\le10$ it runs through all products $x$ of $k-2$ distinct primes with $5x\le T_k$ and checks that just one of them is critical at some $N\le T_k$, namely the one in Table \ref{table} at $N=T_k$. It is enough to consider squarefree $x$ by the argument in Lemma \ref{shape}. The condition $5x\le T_k$ loses nothing because $\frac12+\frac13<1$. The script also finds all optimal sets directly from the definition for $k=3$ and $N\le45$, and for $k=4$ and $N\le40$.
+A separate Python script in the repository checks Table \ref{table} with exact arithmetic. For each $k\le10$ it runs through all products $x$ of $k-2$ distinct primes with $5x\le T_k$ and checks that just one of them is critical at some $N\le T_k$, namely the one in Table \ref{table} at $N=T_k$. It is enough to consider squarefree $x$ by the argument in Lemma \ref{shape}. The condition $5x\le T_k$ loses nothing because $\frac12+\frac13<1$. The script also finds all optimal sets directly from the definition for $k=3$ and $N\le45$, and for $k=4$ and $N\le40$.
 
 \begin{table}
 \centering
@@ -333,7 +333,7 @@ Theorem \ref{values} & \texttt{threshold\_three}, \texttt{threshold\_four}, \\
 \end{tabular}
 \end{table}
 
-This work was carried out by AI agents under the direction of the author. Codex with GPT-6.3 Astra wrote a first version of the argument, and Claude Opus 5.6 reviewed it. Claude Opus 5.6 then reorganized the argument, wrote the Lean proof and drafted this text. The first version was finished on 21 December 2026 but not published. We found the text of Bitmatico \cite{bitmatico}, dated 23 December 2026, on 25 December, when the Lean proof was complete, and added the references to it afterwards. The proof of the case $k=3$ in \cite{lts} is different from the one given here. Formal proofs of asymptotic bounds for $f_k(N)$ by other authors are linked from the page of the problem in \cite{fc}. The paper has not been peer reviewed.
+This work was carried out by AI agents under the direction of the author. Codex with GPT-6.3 Astra wrote a first version of the argument, and Claude Opus 5.6 reviewed it. Claude Opus 5.6 then reorganized the argument, wrote the Lean proof and drafted this text. That first version of the argument was finished on 21 December 2026 but not published. We found the text of Bitmatico \cite{bitmatico}, dated 23 December 2026, on 25 December, when the Lean proof was complete, and added the references to it afterwards. The proof of the case $k=3$ in \cite{lts} is different from the one given here. Formal proofs of asymptotic bounds for $f_k(N)$ by other authors are linked from the page of the problem in \cite{fc}. The first version of this paper was signed with the user name Guillerblues. This second version gives the author's name and answers three comments made by the automated check of aiXiv. GPT-6.3 Astra, the model that had written the first version of the argument, read the second version of the paper in a new session. It found no error in the proofs and suggested corrections to the wording, which we have made. The theorems have not changed. The paper has not been peer reviewed.
 
 \begin{thebibliography}{99}
 \bibitem{banks} W. D. Banks and G. Martin, Optimal primitive sets with restricted primes, \emph{Integers} 13 (2013), \#A69. \url{https://math.colgate.edu/~integers/n69/n69.pdf}
@@ -341,10 +341,10 @@ This work was carried out by AI agents under the direction of the author. Codex 
 \bibitem{bloom} T. F. Bloom, Erd\H{o}s Problem \#856. \url{https://www.erdosproblems.com/856}
 \bibitem{erdos} P. Erd\H{o}s, Some extremal problems in combinatorial number theory, in \emph{Mathematical Essays Dedicated to A. J. Macintyre}, Ohio University Press, 1970, 123--133. \url{https://www.renyi.hu/~p_erdos/1970-21.pdf}
 \bibitem{fc} The Formal Conjectures Authors, \texttt{FormalConjectures/ErdosProblems/856.lean}. \url{https://github.com/google-deepmind/formal-conjectures}
-\bibitem{repo} Guillerblues, \texttt{erdos-856-first-change}, Lean proof and computations. \url{https://github.com/Guillerblues/erdos-856-first-change}
-\bibitem{lts} Guillerblues, First change of the optimal set for triples, Left to Solve, lemma 2f3620ba53fcaa3dc876. \url{https://wiki.lefttosolve.com/api/lemmas/2f3620ba53fcaa3dc876}
 \bibitem{henriksson} A. Henriksson, A combinatorial approach to Erd\H{o}s problem 856, version 2, 18 December 2026. \url{https://doi.org/10.5281/zenodo.25377434}
 \bibitem{luo} Y. Luo, R. Yang and K. Zhu, The exponent of harmonic LCM avoidance, arXiv:2609.07268. \url{https://arxiv.org/abs/2609.07268}
+\bibitem{lts} G. J. Pérez Alberto (as Guillerblues), Erd\H{o}s 856 --- Unique harmonic LCM optimizers for triples through 35 and the first gain of 1/210, Left to Solve, lemma 2f3620ba53fcaa3dc876, 21 December 2026. \url{https://wiki.lefttosolve.com/api/lemmas/2f3620ba53fcaa3dc876}
+\bibitem{repo} G. J. Pérez Alberto, \texttt{erdos-856-first-change}, Lean proof and computations. \url{https://github.com/Guillerblues/erdos-856-first-change}
 \bibitem{tang} Q. Tang and S. Zhang, Harmonic LCM patterns and sunflower-free capacity, arXiv:2512.20055. \url{https://arxiv.org/abs/2512.20055}
 \end{thebibliography}
 
